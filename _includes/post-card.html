@@ -1,0 +1,13 @@
+{%- assign pc = include.post -%}
+{%- assign words = pc.content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | plus: 1 -%}
+<a class="post-card" href="{{ pc.url | relative_url }}" data-tags="{{ pc.tags | join: ' ' }} {{ pc.categories | join: ' ' }}">
+  <div class="post-thumb">{%- if pc.image -%}<img src="{{ pc.image | relative_url }}" alt="" loading="lazy">{%- endif -%}</div>
+  <div class="post-info">
+    <span class="post-tag">{{ pc.categories | first | default: 'Artigo' }}</span>
+    <span class="post-time">{{ minutes }} min de leitura</span>
+  </div>
+  <h3>{{ pc.title }}</h3>
+  <p class="muted">{{ pc.description | default: pc.excerpt | strip_html | strip_newlines | truncate: 110 }}</p>
+  <span class="post-date">{% include date-pt.html date=pc.date %}</span>
+</a>

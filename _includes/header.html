@@ -1,0 +1,14 @@
+{%- assign home = '/' | relative_url -%}
+<header class="site-header{% if page.layout == 'home' %} on-dark{% endif %}">
+  <div class="container nav">
+    <a class="brand" href="{{ home }}">daniel<span class="y">.</span>rodrigues</a>
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav-links">
+      <a href="{{ home }}#sobre">Sobre</a>
+      <a href="{{ home }}#certificacoes">Certificações</a>
+      <a href="{{ home }}#projetos">Projetos</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.layout == 'post' %} class="active"{% endif %}>Artigos</a>
+      <a class="pill-btn sm" href="{{ home }}#contato">Contato</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,14 @@
+{%- assign c = include.cert -%}
+{%- assign lvl = c.level | downcase -%}
+<article class="cert">
+  <img class="cert-badge" src="{{ '/assets/img/badges/' | append: lvl | append: '.svg' | relative_url }}" alt="Selo Microsoft Certified {{ c.level }}" loading="lazy">
+  <div class="cert-info">
+    <span class="cert-level">{{ c.level }}</span>
+    <h3>{{ c.name | remove: "Microsoft Certified: " }}</h3>
+    <p class="muted">Exame {{ c.code }}{% if c.date %} · {{ c.date }}{% endif %}</p>
+    <div class="cert-actions">
+      {%- if c.url -%}<a class="pill-btn dark sm" href="{{ c.url }}" target="_blank" rel="noopener">Verificar</a>{%- endif -%}
+      {%- if c.article -%}<a class="arrow-link" href="{{ c.article | relative_url }}">Ler artigo <span class="circle">{% include icon.html name='arrow' px=14 %}</span></a>{%- else -%}<span class="soon">Artigo em breve</span>{%- endif -%}
+    </div>
+  </div>
+</article>

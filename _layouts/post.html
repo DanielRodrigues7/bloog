@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | plus: 1 -%}
+<article class="post">
+  <header class="post-hero">
+    <div class="container narrow">
+      <a class="back" href="{{ '/blog/' | relative_url }}">← Artigos</a>
+      <span class="post-tag">{{ page.categories | first | default: 'Artigo' }}</span>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+      <div class="byline">
+        <img src="{{ site.avatar | relative_url }}" alt="">
+        <span><strong>{{ site.author.name }}</strong><span>{% include date-pt.html date=page.date %} · {{ minutes }} min de leitura</span></span>
+      </div>
+    </div>
+  </header>
+  {% if page.image %}<div class="container narrow"><img class="post-cover" src="{{ page.image | relative_url }}" alt=""></div>{% endif %}
+  <div class="container narrow prose">
+    {{ content }}
+  </div>
+  <footer class="container narrow post-footer">
+    <div class="chips">{% for t in page.tags %}<span class="chip">#{{ t }}</span>{% endfor %}</div>
+    <a class="pill-btn dark sm" href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | uri_escape }}" target="_blank" rel="noopener">{% include icon.html name='linkedin' px=16 %} Compartilhar</a>
+  </footer>
+  <nav class="container narrow post-nav">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span class="muted">← Anterior</span><strong>{{ page.previous.title }}</strong></a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a class="right" href="{{ page.next.url | relative_url }}"><span class="muted">Próximo →</span><strong>{{ page.next.title }}</strong></a>{% endif %}
+  </nav>
+</article>

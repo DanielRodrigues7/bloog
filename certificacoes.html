@@ -1,0 +1,11 @@
+---
+layout: page
+title: Certificações
+eyebrow: Microsoft Azure 3x
+description: Minhas credenciais oficiais Microsoft. Cada certificação vai ganhar um artigo com a jornada de estudo.
+permalink: /certificacoes/
+---
+<div class="grid grid-3">
+  {%- for c in site.data.certifications.items -%}{% include cert-card.html cert=c %}{%- endfor -%}
+</div>
+<p class="center"><a class="link" href="{{ site.data.certifications.profile_url }}" target="_blank" rel="noopener">Ver perfil no Microsoft Learn {% include icon.html name='external' px=16 %}</a></p>

@@ -1,0 +1,17 @@
+---
+layout: page
+title: Artigos
+eyebrow: Blog
+description: Estudos, guias práticos e experiências com Azure, DevOps, Kubernetes, Terraform e Linux.
+permalink: /blog/
+---
+{%- assign cats = "" | split: "" -%}
+{%- for post in site.posts -%}{%- assign cats = cats | concat: post.categories -%}{%- endfor -%}
+{%- assign cats = cats | uniq | sort -%}
+<div class="segmented" role="tablist">
+  <button class="seg active" data-filter="*">Todos</button>
+  {%- for t in cats -%}<button class="seg" data-filter="{{ t }}">{{ t | capitalize }}</button>{%- endfor -%}
+</div>
+<div class="grid grid-3" id="post-grid">
+  {%- for post in site.posts -%}{% include post-card.html post=post %}{%- endfor -%}
+</div>

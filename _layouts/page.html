@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<section class="page-hero">
+  <div class="container">
+    {% if page.eyebrow %}<span class="eyebrow light"><span class="ast">*</span> {{ page.eyebrow }}</span>{% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+  </div>
+</section>
+<section class="page-body">
+  <div class="container">
+    {{ content }}
+  </div>
+</section>

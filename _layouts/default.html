@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'pt-BR' }}">
+<head>
+{% include head.html %}
+</head>
+<body id="top" class="{% if page.layout == 'home' %}is-home{% endif %}">
+  {% include header.html %}
+  <main>
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

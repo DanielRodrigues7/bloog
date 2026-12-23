@@ -1,0 +1,21 @@
+- title: Painel de monitoramento Azure
+  summary: >-
+    Painel local para acompanhar a saúde de recursos Azure em tempo real, inspirado
+    no dashboard do k6. Roda em Linux ou WSL, autentica com az login e abre um painel
+    no navegador com métricas de Functions, App Service Plan, APIM, AKS e PostgreSQL.
+  points:
+    - Autenticação com az login, sem credenciais no código
+    - Chaves do New Relic e do APIM pedidas no próprio terminal
+    - Funciona em VM Linux ou WSL no Windows
+  tags: [Azure, New Relic, APIM, AKS, PostgreSQL, k6]
+  url:
+- title: Infra como Código com Terraform
+  summary: >-
+    Provisionamento de VMs Linux no Azure com Terraform, estado remoto no Azure Storage
+    e segredos no Key Vault, com variáveis por ambiente e execução segura.
+  points:
+    - Estado remoto e lock no Azure Storage
+    - Segredos no Azure Key Vault
+    - Fluxo init, plan, apply e destroy documentado
+  tags: [Terraform, Azure, Key Vault, IaC]
+  url: /posts/terraform-do-repo/

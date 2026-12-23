@@ -1,0 +1,28 @@
+{%- assign home = '/' | relative_url -%}
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-statement">Cloud e <span class="muted">automação</span>.</p>
+    <div class="footer-grid">
+      <div>
+        <a class="brand dark" href="{{ home }}">daniel<span class="b">.</span>rodrigues</a>
+        <div class="footer-social">
+          {%- for c in site.data.profile.contact -%}
+          <a href="{{ c.url | relative_url }}" aria-label="{{ c.label }}" {% unless c.type == 'email' or c.type == 'rss' %}target="_blank" rel="noopener"{% endunless %}>{% include icon.html name=c.type px=18 %}</a>
+          {%- endfor -%}
+        </div>
+      </div>
+      <nav class="footer-map">
+        <strong>Mapa do site</strong>
+        <a href="{{ home }}#sobre">Sobre</a>
+        <a href="{{ home }}#certificacoes">Certificações</a>
+        <a href="{{ home }}#projetos">Projetos</a>
+        <a href="{{ '/blog/' | relative_url }}">Artigos</a>
+        <a href="{{ home }}#contato">Contato</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ 'now' | date: '%Y' }} {{ site.author.name }}. Todos os direitos reservados.</span>
+      <a href="#top">Voltar ao topo ↑</a>
+    </div>
+  </div>
+</footer>

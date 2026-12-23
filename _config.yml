@@ -1,0 +1,72 @@
+# Site configuration — portfólio + blog de Daniel Rodrigues
+
+lang: pt-BR
+timezone: America/Sao_Paulo
+
+title: Daniel Rodrigues
+role: Arquiteto de Soluções Cloud
+tagline: Arquiteto de Soluções | Azure 3x | DevOps | Linux | Terraform | Kubernetes | CI/CD | IaC
+description: >-
+  Portfólio e blog de Daniel Rodrigues, Arquiteto de Soluções Cloud.
+  Artigos sobre Azure, DevOps, Kubernetes, Terraform, Linux e certificações.
+
+url: "https://danielsrodrigues.blog"
+baseurl: ""
+
+author:
+  name: Daniel Rodrigues
+  email: daniel07.rodrigues@hotmail.com
+
+avatar: /assets/img/avatar.jpg
+logo: /assets/img/avatar.jpg
+
+social:
+  name: Daniel Rodrigues
+  links:
+    - https://www.linkedin.com/in/daniel-rodrigues-358b41121/
+    - https://github.com/DanielRodrigues7
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  footnote_backlink: "&#8617;&#xfe0e;"
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+    block:
+      line_numbers: false
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /posts/:title/
+  - scope:
+      path: ""
+    values:
+      layout: page
+
+sass:
+  style: compressed
+
+exclude:
+  - "*.gem"
+  - "*.gemspec"
+  - docs
+  - tools
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - "package*.json"

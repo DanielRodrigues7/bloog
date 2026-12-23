@@ -1,0 +1,153 @@
+---
+layout: default
+---
+{%- assign prof = site.data.profile -%}
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-title">
+      <h1>Solutions Architect</h1>
+      <div class="hero-row">
+        <div class="hero-intro">
+          <img src="{{ site.avatar | relative_url }}" alt="Foto de {{ site.title }}">
+          <p><strong>{{ site.title }}</strong><br>{{ prof.headline }} · Azure 3x. {{ prof.intro }}</p>
+        </div>
+        <p class="rotator" aria-live="polite"><span data-words="azure,devops,terraform,kubernetes,observabilidade">azure</span></p>
+      </div>
+    </div>
+    <div class="widgets">
+      <a class="widget w-certs" href="#certificacoes">
+        <span class="w-label">Certificações</span>
+        <strong class="w-big">Azure 3x</strong>
+        <span class="w-badges">{%- for c in site.data.certifications.items -%}<img src="{{ '/assets/img/badges/' | append: c.level | downcase | append: '.svg' | relative_url }}" alt="">{%- endfor -%}</span>
+      </a>
+      <a class="widget" href="#sobre">
+        <span class="w-label">Cargo atual</span>
+        <strong>Arquiteto de Soluções</strong>
+        <span class="muted">Cloud · DevOps · IaC</span>
+      </a>
+      {%- assign last = site.posts.first -%}
+      <a class="widget w-post" href="{{ last.url | relative_url }}">
+        {%- if last.image -%}<img src="{{ last.image | relative_url }}" alt="">{%- endif -%}
+        <span class="w-overlay"><span class="w-label">Último artigo</span><strong>{{ last.title }}</strong></span>
+      </a>
+      <a class="widget" href="{{ '/blog/' | relative_url }}">
+        <span class="w-label">Blog</span>
+        <strong class="w-big y">{{ site.posts | size }}</strong>
+        <span class="muted">artigos publicados</span>
+      </a>
+    </div>
+    <a class="scroll-cue" href="#areas">Role para explorar <span class="circle">{% include icon.html name='arrow' px=14 class='down' %}</span></a>
+  </div>
+</section>
+
+<section id="areas" class="areas-band">
+  <div class="container areas-head">
+    <div>
+      <span class="eyebrow"><span class="ast">*</span> o que eu faço</span>
+      <h2>Minhas <span class="blue">áreas</span></h2>
+    </div>
+    <div class="scroll-btns">
+      <button class="circle-btn" data-scroll="#areas-track" data-dir="-1" aria-label="Anterior">{% include icon.html name='back' px=16 %}</button>
+      <button class="circle-btn" data-scroll="#areas-track" data-dir="1" aria-label="Próximo">{% include icon.html name='arrow' px=16 %}</button>
+    </div>
+  </div>
+  <div class="container"><div class="track" id="areas-track">
+    {%- for a in prof.areas -%}
+    <article class="area">
+      <span class="area-num">{% include icon.html name=a.icon px=22 %}</span>
+      <h3>{{ a.title }} <span class="arrow">→</span></h3>
+      <p>{{ a.text }}</p>
+    </article>
+    {%- endfor -%}
+  </div></div>
+</section>
+
+<section id="sobre" class="blue-band">
+  <div class="container">
+    <span class="eyebrow light">Sobre mim</span>
+    <h2 class="statement">Arquitetura que <span class="underline">escala</span>,<br><span class="indent">automação que libera tempo.</span></h2>
+    <a class="pill-btn light" href="#contato">Fale comigo</a>
+  </div>
+</section>
+<section class="white-panel">
+  <div class="container about-grid">
+    <span class="eyebrow">Quem sou</span>
+    <div class="about-text">
+      {%- for para in prof.about -%}<p>{{ para }}</p>{%- endfor -%}
+    </div>
+    <div class="about-stack">
+      <span class="eyebrow">Stack</span>
+      <div class="chips">{%- for s in prof.stack -%}<span class="chip">{{ s }}</span>{%- endfor -%}</div>
+    </div>
+  </div>
+</section>
+
+<section id="certificacoes" class="section light-gray">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow"><span class="ast">*</span> credenciais Microsoft</span>
+        <h2>Certificações <span class="blue">Azure 3x</span></h2>
+        <p class="muted lead">Cada uma vai ganhar um artigo com a jornada de estudo.</p>
+      </div>
+      <a class="arrow-link" href="{{ site.data.certifications.profile_url }}" target="_blank" rel="noopener">Ver no Microsoft Learn <span class="circle dark">{% include icon.html name='external' px=14 %}</span></a>
+    </div>
+    <div class="grid grid-3">
+      {%- for c in site.data.certifications.items -%}{% include cert-card.html cert=c %}{%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section id="projetos" class="section black">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow light">Projetos</span>
+        <h2>O que venho <span class="y">construindo</span></h2>
+      </div>
+    </div>
+    <div class="grid grid-2">
+      {%- for pr in site.data.projects -%}
+      <article class="project">
+        <span class="project-num">0{{ forloop.index }}</span>
+        <h3>{{ pr.title }}</h3>
+        <p>{{ pr.summary }}</p>
+        <ul class="checks">{% for pt in pr.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+        <div class="chips">{% for t in pr.tags %}<span class="chip dark">{{ t }}</span>{% endfor %}</div>
+        {% if pr.url %}<a class="pill-btn light sm mt" href="{{ pr.url | relative_url }}">Ver mais</a>{% endif %}
+      </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section id="artigos" class="section">
+  <div class="container insights">
+    <div class="insights-head">
+      <h2>Artigos</h2>
+      <p class="muted">Estudos, guias práticos e experiências com Azure, DevOps, Kubernetes, Terraform e Linux.</p>
+      <a class="arrow-link" href="{{ '/blog/' | relative_url }}">Ver todos <span class="circle dark">{% include icon.html name='arrow' px=14 %}</span></a>
+      <div class="scroll-btns">
+        <button class="circle-btn outline" data-scroll="#posts-track" data-dir="-1" aria-label="Anterior">{% include icon.html name='back' px=16 %}</button>
+        <button class="circle-btn outline" data-scroll="#posts-track" data-dir="1" aria-label="Próximo">{% include icon.html name='arrow' px=16 %}</button>
+      </div>
+    </div>
+    <div class="track posts-track" id="posts-track">
+      {%- for post in site.posts limit: 6 -%}{% include post-card.html post=post %}{%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contact-band">
+  <div class="container">
+    <span class="tag-pink">vamos</span>
+    <h2>Vamos conversar</h2>
+    <p>Aberto a trocas sobre arquitetura em Azure, DevOps e projetos de cloud.</p>
+    <div class="contact-actions">
+      {%- for c in prof.contact -%}{% unless c.type == 'rss' %}
+      <a class="pill-btn light" href="{{ c.url }}" {% unless c.type == 'email' %}target="_blank" rel="noopener"{% endunless %}>{% include icon.html name=c.type px=16 %} {{ c.label }}</a>
+      {% endunless %}{%- endfor -%}
+    </div>
+    <p class="contact-mail">{{ site.author.email }}</p>
+  </div>
+</section>

@@ -1,0 +1,67 @@
+# Dados exibidos na página inicial. Edite aqui para atualizar o site.
+
+headline: Arquiteto de Soluções Cloud
+badge: Microsoft Azure 3x certificado
+intro: >-
+  Desenho e automatizo ambientes em nuvem seguros, escaláveis e observáveis,
+  com foco em Azure, DevOps e Infraestrutura como Código.
+
+about:
+  - >-
+    Sou Daniel Rodrigues, Arquiteto de Soluções com trajetória em infraestrutura e
+    DevOps. Atuo desenhando arquiteturas em Azure, automatizando provisionamento com
+    Terraform e levando aplicações para containers e Kubernetes com pipelines de CI/CD.
+  - >-
+    Gosto de transformar o que aprendo em conteúdo: aqui no blog compartilho estudos,
+    guias práticos e, em breve, artigos sobre cada uma das minhas certificações Microsoft.
+
+highlights:
+  - value: "3x"
+    label: Certificações Azure
+  - value: "Cloud"
+    label: Arquitetura de Soluções
+  - value: "IaC"
+    label: Terraform & automação
+
+areas:
+  - icon: cloud
+    title: Arquitetura Azure
+    text: Desenho de soluções em Azure com foco em segurança, alta disponibilidade e custo.
+  - icon: code
+    title: DevOps & IaC
+    text: Terraform, pipelines de CI/CD e ambientes reproduzíveis, sem segredos no código.
+  - icon: box
+    title: Containers & Kubernetes
+    text: Docker, AKS e boas práticas de segurança em imagens e workloads.
+  - icon: chart
+    title: Observabilidade
+    text: Monitoramento de recursos Azure com New Relic, APIM e painéis próprios.
+
+stack:
+  - Azure
+  - Terraform
+  - Kubernetes / AKS
+  - Docker
+  - Linux
+  - GitHub Actions
+  - Azure DevOps
+  - CI/CD
+  - API Management
+  - Azure Functions
+  - PostgreSQL
+  - New Relic
+  - k6
+
+contact:
+  - type: linkedin
+    label: LinkedIn
+    url: https://www.linkedin.com/in/daniel-rodrigues-358b41121/
+  - type: github
+    label: GitHub
+    url: https://github.com/DanielRodrigues7
+  - type: email
+    label: E-mail
+    url: mailto:daniel07.rodrigues@hotmail.com
+  - type: rss
+    label: RSS
+    url: /feed.xml

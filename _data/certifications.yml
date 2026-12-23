@@ -1,0 +1,32 @@
+# Certificações exibidas no site.
+#
+# Campos:
+#   code: código do exame (ex.: AZ-104)
+#   name: nome oficial da certificação
+#   level: Fundamentals | Associate | Expert | Specialty
+#   date: data de obtenção (texto livre, ex.: "mar/2025")
+#   url: link de verificação da credencial no Microsoft Learn
+#   article: (opcional) link do artigo do blog sobre a certificação
+
+profile_url: https://learn.microsoft.com/pt-br/users/danielrodrigues-1978/credentials?tab=credentials-tab
+
+items:
+  # TODO: confirmar com a lista oficial do Microsoft Learn
+  - code: AZ-305
+    name: "Microsoft Certified: Azure Solutions Architect Expert"
+    level: Expert
+    date:
+    url:
+    article: /posts/az-305-resumo/
+  - code: AZ-104
+    name: "Microsoft Certified: Azure Administrator Associate"
+    level: Associate
+    date:
+    url:
+    article: /posts/az-104-resumo/
+  - code: AZ-900
+    name: "Microsoft Certified: Azure Fundamentals"
+    level: Fundamentals
+    date:
+    url:
+    article: /posts/az-900-resumo/
